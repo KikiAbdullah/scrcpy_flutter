@@ -4,6 +4,8 @@ import 'package:logger_utils/logger_utils.dart';
 
 import 'recording_adb.dart';
 
+import 'package:path/path.dart' as p;
+
 final _log = Logger('scrcpy.mcp.recording');
 
 class RecordingController {
@@ -87,7 +89,10 @@ class RecordingController {
   }
 
   String _defaultLocalPath(int timestamp) {
-    final home = Platform.environment['HOME'] ?? '.';
-    return '$home/Downloads/scrcpy_records/rec_$timestamp.mp4';
+    final home = Platform.isWindows
+        ? Platform.environment['USERPROFILE']
+        : Platform.environment['HOME'];
+    final base = home ?? '.';
+    return p.join(base, 'Downloads', 'scrcpy_records', 'rec_$timestamp.mp4');
   }
 }

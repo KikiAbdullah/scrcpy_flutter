@@ -7,6 +7,7 @@ import 'package:scrcpy_client/src/messages/device_message.dart';
 import 'package:scrcpy_client/src/messages/scrcpy_control_message.dart';
 import 'package:scrcpy_client/src/scrcpy_device_message_parser.dart';
 import 'package:scrcpy_client/src/scrcpy_device_provisioner.dart';
+import 'package:scrcpy_client/src/scrcpy_exception.dart';
 import 'package:scrcpy_client/src/scrcpy_logger.dart';
 import 'package:scrcpy_client/src/scrcpy_packet.dart';
 import 'package:scrcpy_client/src/scrcpy_server_options.dart';
@@ -142,7 +143,7 @@ class ScrcpyServer {
         await Future<void>.delayed(retryDelay);
       }
     }
-    throw Exception('Failed to connect to $name socket');
+    throw ScrcpyConnectionException('Failed to connect to $name socket');
   }
 
   /// Stops the scrcpy server and releases all resources.

@@ -46,6 +46,15 @@ class AppController extends ChangeNotifier {
         running = true;
         deviceInfo = await _adbClient.getDeviceInfo(serial);
       },
+      onStopped: () {
+        running = false;
+        deviceInfo = null;
+      },
+      onError: (error) {
+        running = false;
+        deviceInfo = null;
+        // Could surface error to UI here
+      },
     );
   }
 }

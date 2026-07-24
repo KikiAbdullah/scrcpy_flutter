@@ -6,6 +6,7 @@ import 'package:logger_utils/logger_utils.dart';
 import 'package:path/path.dart' as p;
 import 'package:scrcpy_plus/app/app_controller.dart';
 import 'package:scrcpy_plus/settings/settings_manager.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:window_manager/window_manager.dart';
 
 void main() async {
@@ -20,14 +21,13 @@ void main() async {
     await windowManager.hide();
   });
 
-  final configDir = p.join(
-    Platform.environment['HOME']!,
-    'Library',
-    'Application Support',
-    'scrcpy_plus',
+  final appSupportDir = await getApplicationSupportDirectory();
+  final appPaths = AppPaths(
+    applicationSupportDir: Directory(p.join(appSupportDir.path, 'scrcpy_plus')),
   );
+  await appPaths.ensureDirectories();
 
-  final settingsManager = SettingsManager(configDir: configDir);
+  final settingsManager = SettingsManager(configDir: appPaths.configDir.path);
   final controller = AppController(settingsManager: settingsManager);
 
   await controller.init();

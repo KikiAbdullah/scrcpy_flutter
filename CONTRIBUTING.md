@@ -75,6 +75,7 @@ scrcpy_view (widget/protocol)  ────────┼──> scrcpy_app / s
 
 - Analysis rules: [very_good_analysis](https://pub.dev/packages/very_good_analysis) (configured in root `analysis_options.yaml`)
 - Use `initLogging()` / hierarchical `Logger` from `package:logger_utils` — never `print()`
+- **Windows and macOS must both stay green** — always verify changes on both platforms (or rely on CI) to ensure no platform-specific breakage.
 - Follow existing patterns in the codebase; check neighboring files before introducing new ones
 
 ## Testing
